@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Učenje HTML5 - Osnovne oznake</title>
+</head>
+<body>
+
+    <header>
+        <h1>Dobrodošli u svijet HTML-a</h1>
+        <p>Moja prva HTML5 stranica</p>
+
+        <nav>
+            <a href="#tekst">Tekst</a> |
+            <a href="#slike">Slike</a> |
+            <a href="#popis">Popisi</a> |
+            <a href="#tablica">Tablica</a> |
+            <a href="#kontakt">Kontakt</a>
+        </nav>
+    </header>
+
+    <hr>
+
+    <main>
+
+        <section id="tekst">
+            <h2>1. Rad s tekstom</h2>
+
+            <p>HTML omogućuje prikaz različitih vrsta teksta.</p>
+
+            <p><strong>Ovo je podebljani tekst.</strong></p>
+            <p><em>Ovo je naglašeni tekst.</em></p>
+            <p><mark>Ovo je označeni tekst.</mark></p>
+            <p><small>Ovo je tekst manje veličine.</small></p>
+
+            <p>Primjer indeksa: H<sub>2</sub>O</p>
+            <p>Primjer eksponenta: 2<sup>3</sup></p>
+
+            <blockquote>
+                HTML je temeljna tehnologija za izradu web stranica.
+            </blockquote>
+        </section>
+
+        <hr>
+
+        <section id="slike">
+            <h2>2. Prikaz slike</h2>
+
+            <p>Slika s alternativnim tekstom:</p>
+
+            <img
+                src="https://picsum.photos/400/200"
+                alt="Primjer fotografije"
+                width="400"
+                height="200"
+            >
+
+            <p>Atributi slike:</p>
+            <ul>
+                <li>src – putanja do slike</li>
+                <li>alt – alternativni tekst</li>
+                <li>width – širina slike</li>
+                <li>height – visina slike</li>
+            </ul>
+        </section>
+
+        <hr>
+
+        <section id="popis">
+            <h2>3. Popisi</h2>
+
+            <h3>Neuređeni popis</h3>
+            <ul>
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
+            </ul>
+
+            <h3>Uređeni popis</h3>
+            <ol>
+                <li>Otvori preglednik</li>
+                <li>Otvori HTML datoteku</li>
+                <li>Pregledaj stranicu</li>
+            </ol>
+        </section>
+
+        <hr>
+
+        <section id="tablica">
+            <h2>4. HTML tablica</h2>
+
+            <table border="1">
+                <caption>Primjer rasporeda tečaja</caption>
+
+                <thead>
+                    <tr>
+                        <th>Dan</th>
+                        <th>Tema</th>
+                        <th>Trajanje</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Ponedjeljak</td>
+                        <td>HTML osnove</td>
+                        <td>2 sata</td>
+                    </tr>
+
+                    <tr>
+                        <td>Utorak</td>
+                        <td>HTML5 oznake</td>
+                        <td>2 sata</td>
+                    </tr>
+
+                    <tr>
+                        <td>Srijeda</td>
+                        <td>CSS osnove</td>
+                        <td>2 sata</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <hr>
+
+        <section id="kontakt">
+            <h2>5. HTML obrazac (forma)</h2>
+
+            <form action="#" method="post">
+
+                <p>
+                    <label for="ime">Ime i prezime:</label><br>
+                    <input
+                        type="text"
+                        id="ime"
+                        name="ime"
+                        placeholder="Unesite ime"
+                        required
+                    >
+                </p>
+
+                <p>
+                    <label for="email">E-mail:</label><br>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="ime@email.com"
+                        required
+                    >
+                </p>
+
+                <p>
+                    <label for="tema">Odaberite temu:</label><br>
+
+                    <select id="tema" name="tema">
+                        <option value="html">HTML</option>
+                        <option value="css">CSS</option>
+                        <option value="javascript">JavaScript</option>
+                    </select>
+                </p>
+
+                <p>
+                    <label for="poruka">Vaša poruka:</label><br>
+                    <textarea
+                        id="poruka"
+                        name="poruka"
+                        rows="5"
+                        cols="30"
+                        placeholder="Upišite poruku..."
+                    ></textarea>
+                </p>
+
+                <button type="submit">Pošalji</button>
+                <button type="reset">Obriši</button>
+
+            </form>
+        </section>
+
+        <hr>
+
+        <section>
+            <h2>6. Poveznice</h2>
+
+            <p>
+                Posjetite
+                <a href="https://www.w3schools.com/html/"
+                   target="_blank">
+                    W3Schools HTML vodič
+                </a>
+            </p>
+        </section>
+
+        <hr>
+
+        <section>
+            <h2>7. HTML5 multimedija</h2>
+
+            <h3>Audio</h3>
+
+            <audio controls>
+                <source src="audio.mp3" type="audio/mpeg">
+                Vaš preglednik ne podržava audio element.
+            </audio>
+
+            <h3>Video</h3>
+
+            <video width="400" controls>
+                <source src="video.mp4" type="video/mp4">
+                Vaš preglednik ne podržava video element.
+            </video>
+        </section>
+
+    </main>
+
+    <hr>
+
+    <footer>
+        <p>&copy; 2026 Moja prva HTML5 stranica</p>
+        <p>Izrađeno za vježbu HTML5 osnova.</p>
+    </footer>
+
+</body>
+</html>
