@@ -1,0 +1,212 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Mountains+of+Christmas:wght@700&display=swap');
+
+:root {
+  --red: #c62838;
+  --dark: #172d27;
+  --green: #245c45;
+  --gold: #f2c879;
+  --cream: #fffaf0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--dark);
+  background:
+    radial-gradient(circle at 10% 10%, #ffffff22 2px, transparent 3px),
+    linear-gradient(135deg, #102d26, #1d4939, #102d26);
+  background-size: 45px 45px, auto;
+  padding: 35px 16px;
+}
+
+.container {
+  max-width: 650px;
+  margin: auto;
+}
+
+header {
+  text-align: center;
+  color: white;
+  margin-bottom: 30px;
+}
+
+.santa {
+  font-size: 65px;
+  animation: bounce 2s infinite;
+}
+
+h1 {
+  font-family: 'Mountains of Christmas', cursive;
+  font-size: clamp(42px, 9vw, 65px);
+  margin: 5px 0;
+  color: var(--gold);
+}
+
+header p {
+  color: #d7e9dd;
+  font-size: 15px;
+}
+
+.card {
+  background: var(--cream);
+  padding: 27px;
+  border-radius: 22px;
+  margin-bottom: 20px;
+  box-shadow: 0 15px 40px #0003;
+}
+
+h2 {
+  margin-top: 0;
+  font-size: 21px;
+}
+
+.input-row {
+  display: flex;
+  gap: 9px;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px;
+  border: 2px solid #e6e5dc;
+  border-radius: 11px;
+  font-size: 15px;
+  outline: none;
+}
+
+input:focus {
+  border-color: var(--green);
+}
+
+button {
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 700;
+  border-radius: 11px;
+  transition: .2s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+
+.add-btn {
+  background: var(--green);
+  color: white;
+  padding: 0 20px;
+}
+
+.people {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0;
+}
+
+.people li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  border-bottom: 1px solid #e9e5d9;
+  font-weight: 600;
+}
+
+.remove {
+  background: #f9e4e3;
+  color: var(--red);
+  padding: 7px 12px;
+}
+
+.main-btn {
+  width: 100%;
+  padding: 16px;
+  color: white;
+  background: var(--red);
+  font-size: 16px;
+}
+
+.secondary-btn {
+  background: #e6eee8;
+  color: var(--green);
+  padding: 12px 16px;
+  margin-top: 12px;
+}
+
+.hint {
+  font-size: 13px;
+  color: #777;
+  text-align: center;
+  margin-bottom: 0;
+}
+
+.result {
+  display: none;
+  text-align: center;
+}
+
+.result-card {
+  background: white;
+  border: 2px dashed var(--gold);
+  border-radius: 17px;
+  padding: 25px 15px;
+  margin: 15px 0;
+}
+
+.result-card .name {
+  font-size: 30px;
+  color: var(--red);
+  font-weight: 700;
+  margin: 12px 0;
+}
+
+.reveal-btn {
+  background: var(--green);
+  color: white;
+  padding: 13px 22px;
+}
+
+#message {
+  color: var(--red);
+  font-size: 14px;
+  margin-top: 12px;
+  text-align: center;
+}
+
+footer {
+  text-align: center;
+  color: #c5d9cb;
+  font-size: 12px;
+  padding: 10px;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.snow {
+  position: fixed;
+  top: -10px;
+  color: white;
+  pointer-events: none;
+  animation: fall linear infinite;
+  z-index: -1;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(360deg); }
+}
+
+@media(max-width: 450px) {
+  .card { padding: 20px; }
+  .add-btn { padding: 0 13px; }
+}

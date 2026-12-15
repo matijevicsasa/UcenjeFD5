@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secret Santa 🎅</title>
+<link rel="stylesheet" href="stil.css">
+
+
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+  <div class="santa">🎅</div>
+  <h1>Secret Santa</h1>
+  <p>Vrijeme je za čaroliju darivanja! 🎄</p>
+</header>
+
+<section class="card" id="setup">
+  <h2>🎁 Sudionici</h2>
+  <p>Dodaj sve osobe koje sudjeluju u izvlačenju.</p>
+
+  <div class="input-row">
+    <input id="nameInput" placeholder="Ime sudionika..." maxlength="40">
+    <button class="add-btn" onclick="addPerson()">Dodaj +</button>
+  </div>
+
+  <ul class="people" id="peopleList"></ul>
+
+  <p class="hint" id="count">Broj sudionika: 0</p>
+
+  <br>
+  <button class="main-btn" onclick="drawNames()">
+    🎄 ZAPOČNI IZVLAČENJE
+  </button>
+
+  <p id="message"></p>
+</section>
+
+<section class="card result" id="results">
+  <h2>🎅 Izvlačenje je spremno!</h2>
+  <p>Pronađi svoje ime i otkrij kome kupuješ poklon.</p>
+
+  <div class="result-card">
+    <div style="font-size:45px">🎁</div>
+    <p>Odaberi svoje ime:</p>
+    <select id="personSelect" style="width:100%;padding:13px;border-radius:10px;border:2px solid #ddd;font-size:15px">
+      <option value="">Odaberi sudionika</option>
+    </select>
+
+    <br><br>
+    <button class="reveal-btn" onclick="reveal()">Otkrij mog Secret Santa primatelja</button>
+
+    <div id="answer" style="display:none;margin-top:22px">
+      <p>Ti kupuješ poklon za:</p>
+      <div class="name" id="recipient"></div>
+      <div style="font-size:35px">🎄🎁✨</div>
+    </div>
+  </div>
+
+  <button class="secondary-btn" onclick="backToSetup()">← Povratak</button>
+</section>
+
+<footer>
+  Napravljeno s ljubavlju i božićnom čarolijom ❤️
+</footer>
+
+</div>
+
+<script>
+let people = [];
+let assignments = {};
+
+function addPerson() {
+  const input = document.getElementById('nameInput');
+  const name = input.value.trim();
+
+  if (!name) return;
+
+  if (people.some(p => p.toLowerCase() === name.toLowerCase())) {
+    showMessage('Ovo ime već postoji!');
+    return;
+  }
+
+  people.push(name);
+  input.value = '';
+  renderPeople();
+  showMessage('');
+}
+
+function removePerson(name) {
+  people = people.filter(p => p !== name);
+  renderPeople();
+}
+
+function renderPeople() {
+  const list = document.getElementById('peopleList');
+  list.innerHTML = '';
+
+  people.forEach(name => {
+    const li = document.createElement('li');
+    const span = document.createElement('span');
+    span.textContent = '🎄 ' + name;
+
+    const btn = document.createElement('button');
+    btn.className = 'remove';
+    btn.textContent = '✕';
+    btn.onclick = () => removePerson(name);
+
+    li.append(span, btn);
+    list.appendChild(li);
+  });
+
+  document.getElementById('count').textContent =
+    'Broj sudionika: ' + people.length;
+}
+
+function showMessage(text) {
+  document.getElementById('message').textContent = text;
+}
+
+function drawNames() {
+  if (people.length < 3) {
+    showMessage('Potrebne su najmanje 3 osobe!');
+    return;
+  }
+
+  let shuffled;
+  let valid = false;
+
+  while (!valid) {
+    shuffled = [...people];
+
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+
+    valid = people.every((person, i) => person !== shuffled[i]);
+  }
+
+  assignments = {};
+
+  people.forEach((person, i) => {
+    assignments[person] = shuffled[i];
+  });
+
+  const select = document.getElementById('personSelect');
+  select.innerHTML = '<option value="">Odaberi sudionika</option>';
+
+  people.forEach(person => {
+    const option = document.createElement('option');
+    option.value = person;
+    option.textContent = person;
+    select.appendChild(option);
+  });
+
+  document.getElementById('setup').style.display = 'none';
+  document.getElementById('results').style.display = 'block';
+}
+
+function reveal() {
+  const person = document.getElementById('personSelect').value;
+
+  if (!person) {
+    alert('Prvo odaberi svoje ime!');
+    return;
+  }
+
+  document.getElementById('recipient').textContent = assignments[person];
+  document.getElementById('answer').style.display = 'block';
+}
+
+function backToSetup() {
+  document.getElementById('results').style.display = 'none';
+  document.getElementById('setup').style.display = 'block';
+  document.getElementById('answer').style.display = 'none';
+}
+
+// Enter za dodavanje imena
+document.getElementById('nameInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') addPerson();
+});
+
+// Snijeg
+for (let i = 0; i < 30; i++) {
+  const snow = document.createElement('div');
+  snow.className = 'snow';
+  snow.textContent = '❄';
+  snow.style.left = Math.random() * 100 + 'vw';
+  snow.style.animationDuration = (5 + Math.random() * 10) + 's';
+  snow.style.animationDelay = Math.random() * 10 + 's';
+  snow.style.fontSize = (10 + Math.random() * 15) + 'px';
+  document.body.appendChild(snow);
+}
+</script>
+
+</body>
+</html>
